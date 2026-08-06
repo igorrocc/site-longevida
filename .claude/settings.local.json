@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(pkill -f \"http.server 8642\")",
+      "Bash(sips -g pixelWidth -g pixelHeight -g format /Users/roccigor/longevida/encont.png)",
+      "Bash(python3 -m http.server 8642)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\\\\n\" http://localhost:8642/index.html)",
+      "Bash(pkill -f \"http.server 8642\" 2>/dev/null; sleep 0.3 *)"
+    ]
+  }
+}

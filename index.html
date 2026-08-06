@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Instituto Longevida — Medicina Integrativa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="tokens.css" />
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          'surface-base': 'var(--color-surface-base)',
+          'surface-warm': 'var(--color-surface-warm)',
+          'surface-deep': 'var(--color-surface-deep)',
+          'surface-inverse': 'var(--color-surface-inverse)',
+          'heading': 'var(--color-text-heading)',
+          'body-text': 'var(--color-text-body)',
+          'inverse': 'var(--color-text-inverse)',
+          'inverse-muted': 'var(--color-text-inverse-muted)',
+          'accent-decorative': 'var(--color-accent-decorative)',
+          'accent-light': 'var(--color-accent-on-light)',
+          'accent-dark': 'var(--color-accent-on-dark)',
+          'accent-hover': 'var(--color-accent-hover)',
+          'border-subtle': 'var(--color-border-subtle)',
+          'border-inverse': 'var(--color-border-inverse)',
+        },
+        fontFamily: {
+          display: ['Playfair Display', 'Georgia', 'serif'],
+          body: ['Inter', 'sans-serif'],
+        },
+        borderRadius: {
+          'md-token': 'var(--radius-md)',
+          'lg-token': 'var(--radius-lg)',
+        },
+      },
+    },
+  };
+</script>
+<style>
+  body { font-family: var(--font-body); }
+  h1, h2, h3, .font-display { font-family: var(--font-display); }
+
+  /* Header adaptativo: troca de tema conforme a seção por trás dele (ver script no fim do body) */
+  #site-header {
+    --header-bg: var(--color-surface-deep);
+    --header-text: var(--color-text-inverse);
+    --header-text-muted: var(--color-accent-on-dark);
+    --header-border: var(--color-border-inverse);
+    --header-cta-hover-bg: var(--gold-500);
+    --header-cta-hover-text: var(--ink-950);
+    transition: background-color .35s ease, border-color .35s ease;
+  }
+  #site-header[data-theme="light"] {
+    --header-bg: var(--color-surface-base);
+    --header-text: var(--color-text-heading);
+    --header-text-muted: var(--color-accent-on-light);
+    --header-border: var(--color-border-subtle);
+    --header-cta-hover-bg: var(--color-accent-soft);
+    --header-cta-hover-text: var(--color-text-heading);
+  }
+</style>
+</head>
+<body class="bg-surface-base text-body-text antialiased">
+
+  <!-- ============ HEADER ============ -->
+  <!-- data-theme alternado via JS (IntersectionObserver) conforme a seção sob o header -->
+  <header id="site-header" data-theme="dark" class="sticky top-0 z-50 border-b bg-[var(--header-bg)] border-[var(--header-border)]">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8 h-24 flex items-center justify-between">
+      <!-- Logo -->
+      <a href="#" class="flex items-center gap-3">
+        <svg width="44" height="44" viewBox="0 0 44 44" fill="none" stroke="var(--gold-500)" stroke-width="1.2">
+          <circle cx="22" cy="22" r="19"/>
+          <path d="M22 30c0-7-4-11-4-11s4 1 4 6c0-5 4-6 4-6s-4 4-4 11z"/>
+          <path d="M14 24c2-4 5-6 8-6M30 24c-2-4-5-6-8-6" stroke-linecap="round"/>
+        </svg>
+        <span class="leading-tight">
+          <span class="block font-display text-[15px] tracking-[0.12em] text-[var(--header-text)] transition-colors duration-300">INSTITUTO LONGEVIDA</span>
+          <span class="block text-[9px] tracking-[0.28em] text-[var(--header-text-muted)] font-medium transition-colors duration-300">MEDICINA INTEGRATIVA</span>
+        </span>
+      </a>
+
+      <!-- Nav -->
+      <nav class="hidden lg:flex items-center gap-10 text-[13px] tracking-[0.12em] font-medium text-[var(--header-text)] transition-colors duration-300">
+        <a href="#tratamentos" class="hover:text-[var(--header-text-muted)] transition-colors">TRATAMENTOS</a>
+        <a href="#sobre" class="hover:text-[var(--header-text-muted)] transition-colors">SOBRE NÓS</a>
+        <a href="#abordagem" class="hover:text-[var(--header-text-muted)] transition-colors">ABORDAGEM</a>
+        <a href="#blog" class="hover:text-[var(--header-text-muted)] transition-colors">BLOG</a>
+      </nav>
+
+      <!-- CTA -->
+      <a href="#agendar"
+         class="hidden sm:inline-flex items-center justify-center px-6 h-11 rounded-md-token border border-[var(--gold-500)] text-[13px] tracking-[0.1em] font-medium text-[var(--header-text)] hover:bg-[var(--header-cta-hover-bg)] hover:text-[var(--header-cta-hover-text)] transition-colors duration-300">
+        AGENDAR CONSULTA
+      </a>
+    </div>
+  </header>
+
+  <!-- ============ HERO ============ -->
+  <section class="relative bg-surface-deep overflow-hidden" data-header-theme="dark">
+    <!-- Texto — mesmo container (max-w-7xl mx-auto px-6 lg:px-8) das demais seções, garante alinhamento em qualquer largura -->
+    <div class="relative z-10 max-w-7xl mx-auto px-6 lg:px-8 py-20 lg:py-28">
+      <div class="max-w-xl">
+        <p class="text-xs tracking-[0.22em] font-semibold text-accent-dark mb-5">MEDICINA INTEGRATIVA PERSONALIZADA</p>
+        <h1 class="font-display text-5xl sm:text-6xl leading-[1.08] text-inverse mb-6">
+          Excelência em<br />Longevidade e<br /><span class="text-accent-dark">Bem-Estar</span>
+        </h1>
+
+        <div class="flex items-center gap-3 mb-6 text-accent-decorative">
+          <span class="h-px w-14 bg-border-inverse"></span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3">
+            <path d="M12 18c0-4-2.5-6.5-2.5-6.5S12 12 12 16c0-4 2.5-4.5 2.5-4.5S12 14 12 18z"/>
+          </svg>
+          <span class="h-px w-14 bg-border-inverse"></span>
+        </div>
+
+        <p class="text-base leading-relaxed text-inverse-muted max-w-md mb-10">
+          Uma abordagem integrativa para transformar saúde, performance e qualidade de vida.
+        </p>
+
+        <a href="#tratamentos"
+           class="inline-flex items-center gap-2 h-12 px-7 rounded-md-token bg-[var(--button-primary-bg)] text-[var(--button-primary-text)] text-sm font-semibold tracking-wide hover:bg-[var(--button-primary-bg-hover)] transition-colors">
+          Conhecer Tratamentos
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- Imagem — posicionada de forma independente do container de texto: sangra até a borda direita/topo/base a partir de lg, sem gap. Em mobile, sobe até logo após o divisor (-mt), ficando atrás do parágrafo e do botão; texto fica por cima via z-10. -->
+    <div class="relative -mt-[260px] lg:mt-0 w-full lg:absolute lg:inset-y-0 lg:right-0 lg:top-0 lg:w-1/2 bg-surface-deep">
+      <picture>
+        <source media="(min-width: 1024px)" srcset="assets/hero-building.png" />
+        <img src="assets/mobile.png"
+             alt="Fachada do Instituto Longevida iluminada ao anoitecer, com o emblema da marca em destaque"
+             class="block w-full h-auto lg:absolute lg:inset-0 lg:h-full lg:object-cover" />
+      </picture>
+    </div>
+  </section>
+
+  <!-- ============ PILARES ============ -->
+  <section id="tratamentos" class="bg-surface-base" data-header-theme="light">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8 py-24 lg:py-28">
+      <div class="text-center mb-16">
+        <div class="flex items-center justify-center gap-3 mb-4 text-accent-light">
+          <span class="h-px w-8 bg-border-subtle"></span>
+          <span class="text-xs tracking-[0.22em] font-semibold">NOSSOS PILARES</span>
+          <span class="h-px w-8 bg-border-subtle"></span>
+        </div>
+        <h2 class="font-display text-3xl sm:text-4xl text-heading">Tratamentos que cuidam de você por inteiro</h2>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 lg:divide-x divide-border-subtle">
+        <!-- Pilar 1 -->
+        <div class="px-6 py-8 text-center flex flex-col items-center">
+          <svg width="44" height="44" viewBox="0 0 48 48" fill="none" stroke="var(--gold-500)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="mb-5">
+            <circle cx="24" cy="10" r="5"/>
+            <path d="M16 42c0-8 3-14 3-14s-2-4-2-8 3-6 7-6 7 2 7 6-2 8-2 8 3 6 3 14"/>
+          </svg>
+          <h3 class="font-display text-2xl text-heading mb-3">Emagrecimento</h3>
+          <p class="text-sm leading-relaxed text-body-text max-w-[220px]">Protocolos integrativos para redução de peso com saúde, equilíbrio hormonal e mudança de hábitos.</p>
+        </div>
+        <!-- Pilar 2 -->
+        <div class="px-6 py-8 text-center flex flex-col items-center">
+          <svg width="44" height="44" viewBox="0 0 48 48" fill="none" stroke="var(--gold-500)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="mb-5">
+            <path d="M12 36C12 20 24 10 38 10c0 14-10 26-26 26z"/>
+            <path d="M12 36c4-8 12-16 20-20"/>
+          </svg>
+          <h3 class="font-display text-2xl text-heading mb-3">Pele</h3>
+          <p class="text-sm leading-relaxed text-body-text max-w-[220px]">Tratamentos personalizados para revitalização, firmeza e saúde da pele de dentro para fora.</p>
+        </div>
+        <!-- Pilar 3 -->
+        <div class="px-6 py-8 text-center flex flex-col items-center">
+          <svg width="44" height="44" viewBox="0 0 48 48" fill="none" stroke="var(--gold-500)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="mb-5">
+            <circle cx="29" cy="8" r="4"/>
+            <path d="M25 14l-2 8 6 4 2 10M23 22l-8 4M29 26l6-2 6 8M19 40l4-8 6-4"/>
+          </svg>
+          <h3 class="font-display text-2xl text-heading mb-3">Alta Performance</h3>
+          <p class="text-sm leading-relaxed text-body-text max-w-[220px]">Estratégias para otimizar energia, foco, disposição e desempenho físico e mental.</p>
+        </div>
+        <!-- Pilar 4 -->
+        <div class="px-6 py-8 text-center flex flex-col items-center">
+          <svg width="44" height="44" viewBox="0 0 48 48" fill="none" stroke="var(--gold-500)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="mb-5">
+            <path d="M24 40c0-10-6-16-6-16s6 2 6 10c0-8 6-10 6-10s-6 6-6 16z"/>
+            <path d="M24 30c-6-2-10-8-10-14 6 0 10 4 10 10 0-6 4-10 10-10 0 6-4 12-10 14z"/>
+          </svg>
+          <h3 class="font-display text-2xl text-heading mb-3">Longevidade</h3>
+          <p class="text-sm leading-relaxed text-body-text max-w-[220px]">Abordagem integrativa para promover vitalidade, prevenir doenças e viver mais e melhor.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SOBRE / CONFIANÇA ============ -->
+  <section id="sobre" class="bg-surface-warm" data-header-theme="light">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8 py-24 lg:py-28 grid lg:grid-cols-2 gap-16 items-center">
+
+      <!-- Foto da equipe/fundadores -->
+      <div class="relative max-w-md mx-auto lg:mx-0">
+        <div class="aspect-[4/5] rounded-lg-token overflow-hidden">
+          <img src="assets/peoples.jpeg" alt="Fundadores do Instituto Longevida" class="w-full h-full object-cover" />
+        </div>
+        <div class="absolute -bottom-6 -right-6 w-20 h-20 rounded-full bg-surface-base border border-border-subtle shadow-sm flex items-center justify-center">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--gold-500)" stroke-width="1.3">
+            <path d="M12 18c0-4-2.5-6.5-2.5-6.5S12 12 12 16c0-4 2.5-4.5 2.5-4.5S12 14 12 18z"/>
+          </svg>
+        </div>
+      </div>
+
+      <div>
+        <p class="text-xs tracking-[0.22em] font-semibold text-accent-light mb-5">CIÊNCIA. EXCELÊNCIA. CUIDADO.</p>
+        <h2 class="font-display text-3xl sm:text-4xl leading-tight text-heading mb-6">Confiança construída com resultados e propósito.</h2>
+
+        <div class="flex items-center gap-3 mb-6 text-accent-decorative">
+          <span class="h-px w-14 bg-border-subtle"></span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3">
+            <path d="M12 18c0-4-2.5-6.5-2.5-6.5S12 12 12 16c0-4 2.5-4.5 2.5-4.5S12 14 12 18z"/>
+          </svg>
+          <span class="h-px w-14 bg-border-subtle"></span>
+        </div>
+
+        <p class="text-base leading-relaxed text-body-text mb-4">
+          No Instituto Longevida, unimos ciência, medicina integrativa e um olhar humano para entregar tratamentos personalizados que respeitam a sua história, seu momento e seus objetivos.
+        </p>
+        <p class="text-base leading-relaxed text-body-text mb-10">
+          Nossa equipe é formada por profissionais experientes e constantemente atualizados, comprometidos com sua saúde e longevidade com qualidade de vida.
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-0 sm:divide-x divide-border-subtle">
+          <div class="flex flex-col items-center text-center px-3">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--gold-500)" stroke-width="1.5" class="mb-3"><path d="M12 3l7 3v6c0 5-3.5 8-7 9-3.5-1-7-4-7-9V6l7-3z"/></svg>
+            <span class="text-[11px] tracking-[0.08em] font-semibold text-heading">EVIDÊNCIA E SEGURANÇA</span>
+          </div>
+          <div class="flex flex-col items-center text-center px-3">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--gold-500)" stroke-width="1.5" class="mb-3"><path d="M12 3l2.6 5.6L21 9.3l-4.5 4.2 1.2 6.3L12 16.8l-5.7 3 1.2-6.3L3 9.3l6.4-.7L12 3z"/></svg>
+            <span class="text-[11px] tracking-[0.08em] font-semibold text-heading">EXPERTISE MULTIDISCIPLINAR</span>
+          </div>
+          <div class="flex flex-col items-center text-center px-3">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--gold-500)" stroke-width="1.5" class="mb-3"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.5 3.5-7 8-7s8 2.5 8 7"/></svg>
+            <span class="text-[11px] tracking-[0.08em] font-semibold text-heading">ATENDIMENTO PERSONALIZADO</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="bg-surface-inverse text-inverse" data-header-theme="dark">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8 py-16 grid md:grid-cols-[1.4fr_1fr_1fr] gap-12">
+      <div>
+        <a href="#" class="flex items-center gap-3 mb-5">
+          <svg width="40" height="40" viewBox="0 0 44 44" fill="none" stroke="var(--gold-500)" stroke-width="1.2">
+            <circle cx="22" cy="22" r="19"/>
+            <path d="M22 30c0-7-4-11-4-11s4 1 4 6c0-5 4-6 4-6s-4 4-4 11z"/>
+            <path d="M14 24c2-4 5-6 8-6M30 24c-2-4-5-6-8-6" stroke-linecap="round"/>
+          </svg>
+          <span class="leading-tight">
+            <span class="block font-display text-[15px] tracking-[0.12em] text-inverse">INSTITUTO LONGEVIDA</span>
+            <span class="block text-[9px] tracking-[0.28em] text-accent-dark font-medium">MEDICINA INTEGRATIVA</span>
+          </span>
+        </a>
+        <p class="text-sm leading-relaxed text-inverse-muted max-w-xs">
+          Medicina integrativa e personalizada para transformar sua saúde, performance e longevidade com qualidade de vida.
+        </p>
+      </div>
+
+      <div>
+        <h4 class="text-xs tracking-[0.2em] font-semibold text-accent-dark mb-5">NAVEGAÇÃO</h4>
+        <ul class="space-y-3 text-sm text-inverse-muted">
+          <li><a href="#tratamentos" class="hover:text-inverse transition-colors">Tratamentos</a></li>
+          <li><a href="#sobre" class="hover:text-inverse transition-colors">Sobre Nós</a></li>
+          <li><a href="#abordagem" class="hover:text-inverse transition-colors">Abordagem</a></li>
+          <li><a href="#blog" class="hover:text-inverse transition-colors">Blog</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="text-xs tracking-[0.2em] font-semibold text-accent-dark mb-5">CONTATO</h4>
+        <ul class="space-y-3 text-sm text-inverse-muted">
+          <li class="flex items-center gap-3">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--gold-500)" stroke-width="1.5"><path d="M6.5 3h3l1.8 4.5-2.3 1.6a11.5 11.5 0 005.9 5.9l1.6-2.3L21 14.5v3a2 2 0 01-2.2 2C10.7 18.8 5.2 13.3 4.5 6.2A2 2 0 016.5 3z"/></svg>
+            (11) 99999-9999
+          </li>
+          <li class="flex items-center gap-3">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--gold-500)" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+            contato@institutolongevida.com.br
+          </li>
+          <li class="flex items-center gap-3">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--gold-500)" stroke-width="1.5"><path d="M12 21s7-6.5 7-12a7 7 0 10-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>
+            São Paulo – SP
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="border-t border-border-inverse">
+      <div class="max-w-7xl mx-auto px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-inverse-muted">
+        <p>© 2026 Instituto Longevida Medicina Integrativa. Todos os direitos reservados.</p>
+        <div class="flex items-center gap-4">
+          <a href="#" aria-label="Instagram" class="hover:text-inverse transition-colors">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
+          </a>
+          <a href="#" aria-label="WhatsApp" class="hover:text-inverse transition-colors">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 11.5a8.5 8.5 0 01-12.4 7.6L3 20l1.1-5.4A8.5 8.5 0 1121 11.5z"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Header adaptativo: observa qual seção está sob o header fixo e alterna data-theme.
+    (function () {
+      var header = document.getElementById('site-header');
+      var sections = document.querySelectorAll('[data-header-theme]');
+      if (!header || !sections.length) return;
+
+      var observer;
+
+      function build() {
+        if (observer) observer.disconnect();
+        var headerHeight = header.offsetHeight;
+        var bottomMargin = Math.max(window.innerHeight - headerHeight - 1, 0);
+        observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              header.dataset.theme = entry.target.dataset.headerTheme;
+            }
+          });
+        }, {
+          rootMargin: '-' + headerHeight + 'px 0px -' + bottomMargin + 'px 0px',
+          threshold: 0,
+        });
+        sections.forEach(function (section) { observer.observe(section); });
+      }
+
+      build();
+
+      var resizeTimer;
+      window.addEventListener('resize', function () {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(build, 200);
+      });
+    })();
+  </script>
+
+</body>
+</html>
